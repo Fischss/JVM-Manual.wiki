@@ -18,3 +18,7 @@ Method invocation will fail if the method is either not static, not accessible o
 All arguments in the method descriptor will be popped from the stack IN REVERSE, so the arguments are to be provided in order.
 
 Example: Calling a method `add(long, String)` will expect the following stack:
+
+`0: long`
+`1: (long top)`
+`2: ref (type String)`
