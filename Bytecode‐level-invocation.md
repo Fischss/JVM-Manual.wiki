@@ -19,6 +19,11 @@ All arguments in the method descriptor will be popped from the stack IN REVERSE,
 
 Example: Calling a method `add(long, String)` will expect the following stack:
 
-`0: long`
-`1: (long top)`
-`2: ref (type String)`
+`0: long 
+ 1: (long top) 
+ 2: ref (type String) `
+
+which can, for example, be obtained like so:
+
+`lconst_0  ; push 0L to the stack
+ldc "hello world"  ; push "hello world" (string) to the stack`
