@@ -1,0 +1,1 @@
+The JVM has simple single-character names for each primitive type.
