@@ -114,3 +114,24 @@ and here is an example of how this would be used:
           object.performAction(); // invoke the implementation
        }
     }
+
+`invokeinterface` is used to invoke an implementation provided by a class which in this case is `MyClass` that implements the interface. Basically it is used to invoke an implementation of a method that is from an interface.
+
+## invokespecial
+
+Invokespecial is a bit weird, since it does not follow the typical polymorphism that invokevirtual and invokeinterface go through, yet it still requires an instance on the stack.
+
+Invokespecial does not follow the type inheritance up to find the first implementing member. Instead, it allows direct access to specific method implementations on specific classes in the type hierarchy, no matter what the actual type on the stack is. This, in theory, could allow for `A.abc()` from above being called directly even if the type on the stack is `B`, and B defines its own implementation.
+
+Since this is practically a nuclear bomb in the eyes of the normal polymorphism Java employs, invokespecial usage is heavily restricted to only allow for child classes to invoke methods of parent classes. That is, it allows B to call abc() of A. No one else may do that.
+
+This is used to implement `super.abc()` calls. Any `super.abc()` you see in class B is actually an `invokespecial A.abc()`. This is also true for `super();` constructor calls.
+
+Invokespecial has another use: constructors.
+
+Any constructor you see is actually a combination of (mostly) 3 instructions:
+
+     new Abc  ; allocates a new instance of the class Abc. This instance cant yet be used for anything and is uninitialized; the constructor hasn't been executed yet
+    dup  ; duplicate the uninitialized instance we just made. now we have 2 references to the same object on the stack.
+    ; any arguments to the constructor would be pushed or loaded in here
+    invokespecial Abc.<init>()V  ; invoke the constructor defined in Abc. This will initialize the object and leave us with the second reference we just made using dup, which now points to a valid, initialized object.
