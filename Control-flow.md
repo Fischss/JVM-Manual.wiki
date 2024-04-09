@@ -1,6 +1,6 @@
 # Control flow
 ## If conditionals
-ifeq | ifne
+### ifeq | ifne
 The `ifeq` instruction is used when comparing states (boolean). It check if the top of the stack (last element) is 0, if it is then it jumps to the specified label, if not flow continues on. Let's say you found this block of bytecode:
 
     ldc 1
@@ -10,7 +10,7 @@ This would not jump due to the fact that the last stack element (1) is not 0 so 
 
 The `ifne` instruction is simply the opposite meaning it would jump if it saw that the last stack element wasn't 0.
 
-if_icmpeq | if_icmpne
+### if_icmpeq | if_icmpne
 The `if_icmpeq` simply checks two integer values for equality using of course the stack. Here's an example:
 
     ldc 5
