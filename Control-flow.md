@@ -21,7 +21,7 @@ In this case it wouldn't jump as 5 != 6.
 
 The `if_icmpne` instruction is again simply the opposite meaning with the same bytecode it would jump this time because it checks for inequality opposed to the `if_icmpeq` instruction.
 
-Lookupswitch
+## Lookupswitch
 The `lookupswitch` instruction can be confusing so here's an explanation on how it works.
 
 Let's take this `lookupswitch` using the [JASM](https://github.com/Nowilltolife/jasm) syntax:
