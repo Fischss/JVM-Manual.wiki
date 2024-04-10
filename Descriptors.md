@@ -19,3 +19,25 @@ Here is a simple method:
     int add(int a, int b) {
        return a + b;
     }
+
+The descriptor for this method would be:
+
+`(II)I`
+
+Even if a method has no arguments it will still contain parentheses like:
+
+`()V` is an example of a void method that would look like this:
+
+    void doSomething() {}
+
+Inside of the parentheses we see two integer primitive types which in our source file are:
+
+    (int a, int b)
+
+The return type is specified at the ending of the descriptor which we can see is an integer primitive.
+
+Here is a more complex method:
+
+    String concat(String a, String b) {
+       return a + b;
+    }
