@@ -9,10 +9,11 @@ AES was developed in the United States in 2001 by two Belgian cryptographers. It
 
 It has several modes.
 
-    Mode | Meaning                | Security level                     | Requires IV
-    GCM  | Galois/Counter mode    | Highly recommended.                | Yes
-    CBC  | Cipher block chaining  | Decent, shouldn't cause problems   | Yes
-    ECB  | Electronic codebook    | Low, not recommended for use       | No
+| Mode | Meaning | Security level | Requires IV |
+| :---         |     :---:      |          ---: |          ---: |
+| GCM   | Galois/Counter mode     | Highly recommended.    | Yes      |
+| CBC    | Cipher block chaining       | Decent, shouldn't cause problems 	      | Yes      |
+| ECB     | Electronic codebook       | Low, not recommended for use      | No      |
 
 
 The real name of AES is Rijndael, it was given the name AES by NIST. NIST held a competition because they needed a brand new standard after it became too dangerous to use DES in any security requiring setting like for example in a bank. What's funny is that Rijndael wasn't even the strongest in the competition it was just picked because it matched the qualities that NIST was looking for in a standard. In other words, it was more balanced.
