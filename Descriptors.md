@@ -41,3 +41,37 @@ Here is a more complex method:
     String concat(String a, String b) {
        return a + b;
     }
+
+Now we've only seen primitive types yet, but what about parameters that aren't primitives like:
+
+For example `java.lang.String` is obviously a class, so what would be the descriptor for the `concat()` method?
+
+`(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;` is the descriptor.
+
+Might seem scary but it isn't. In the JVM classes in descriptors need to have a prefix and a suffix, the prefix being `L` and the suffix being `;` let's say you have a class in:
+
+`me.myname.MyClass`
+
+If you wanted to use it in a descriptor, it would be:
+
+`Lme/myname/Myclass;`
+
+### Field descriptors
+
+Field descriptors are the same as method descriptors just that they don't have parentheses because they aren't methods and obviously don't need arguments.
+
+Here is an example field:
+
+     String food = "Pancakes!"
+
+The descriptor for it would simply be the class using the same prefix and suffix convention while containing NO PARENTHESES:
+
+`Ljava/lang/String;`
+
+For array types `[` is added as a prefix:
+
+| Descriptor | Java Type |
+| --- | --- |
+| `[I` | `int[]` |
+| `[J` | `long[]` |
+| `[Ljava/lang/String;` | `String[]` |
